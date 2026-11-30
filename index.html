@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMIK LEGADO — Tu historia, nuestro tesoro</title>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    :root {
+      --bg-ivory: #FAF7F2;
+      --bg-white: #FFFFFF;
+      --sepia: #3B281E;
+      --sepia-soft: #63483A;
+      --hydrangea: #E89BB5;
+      --hydrangea-dark: #C86D8D;
+      --hydrangea-light: #FCEBF1;
+      --olive: #5E734E;
+      --olive-light: #EDF2E8;
+      --border: #E5DDD2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-ivory);
+      color: var(--sepia);
+      font-size: 19px;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 18px 16px 56px;
+    }
+    .box {
+      background: var(--bg-white);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(59, 40, 30, 0.06);
+    }
+    .hero { text-align: center; }
+    .tag {
+      display: inline-block;
+      background: var(--hydrangea-light);
+      border: 1px solid var(--hydrangea);
+      color: var(--sepia);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 30px;
+      line-height: 1.15;
+      margin: 6px 0 10px;
+      color: var(--sepia);
+    }
+    h2 {
+      font-size: 23px;
+      margin: 0 0 10px;
+      color: var(--sepia);
+      border-bottom: 2px solid var(--hydrangea-light);
+      padding-bottom: 6px;
+    }
+    p { margin: 0 0 14px; color: var(--sepia-soft); }
+    .role-buttons {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .btn-grandma {
+      width: 100%;
+      min-height: 66px;
+      padding: 16px 20px;
+      font-size: 21px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, var(--hydrangea-dark), #B45778);
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+    }
+    .btn-family {
+      width: 100%;
+      min-height: 62px;
+      padding: 15px 20px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--sepia);
+      background: var(--olive-light);
+      border: 2px solid var(--olive);
+      border-radius: 16px;
+      cursor: pointer;
+    }
+    .btn-action {
+      display: block;
+      width: 100%;
+      min-height: 62px;
+      padding: 16px 18px;
+      margin-top: 12px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, var(--hydrangea-dark), #B45778);
+      border: none;
+      border-radius: 14px;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+    }
+    .btn-link {
+      display: block;
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 16px;
+      margin-top: 12px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--sepia);
+      background: var(--olive-light);
+      border: 2px solid var(--olive);
+      border-radius: 14px;
+      text-decoration: none;
+      text-align: center;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .status {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--olive-light);
+      border-left: 5px solid var(--olive);
+      font-size: 18px;
+      color: var(--sepia);
+    }
+    .status.show { display: block; }
+    ol { padding-left: 20px; margin: 14px 0 0; }
+    li { margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="box hero">
+      <div class="tag">LUMIK LEGADO — Tu historia, nuestro tesoro</div>
+      <h1>¿Quién está entrando hoy?</h1>
+      <p>Toca una opción para continuar.</p>
+
+      <div class="role-buttons">
+        <button class="btn-grandma" onclick="mostrarVista('abuela')">Soy abuela</button>
+        <button class="btn-family" onclick="mostrarVista('familia')">Soy nieto o familia</button>
+      </div>
+    </div>
+
+    <!-- VISTA ABUELA -->
+    <div id="vista-abuela" class="box panel active">
+      <h2>Espacio para la abuela</h2>
+      <p>Toca el botón rosado para crear tus carpetas de recuerdos en tu propio Google Drive.</p>
+
+      <button class="btn-action" onclick="iniciarCreacionLegado()">Crear mi legado familiar</button>
+
+      <div id="estado-legado" class="status"></div>
+
+      <a id="btn-abrir-carpeta" class="btn-link" href="https://drive.google.com" target="_blank" rel="noopener">
+        Abrir mis recuerdos en Google Drive
+      </a>
+
+      <ol>
+        <li><strong>Guardar recuerdos:</strong> Abre <em>MI LEGADO FAMILIAR</em> y guarda tus fotos, videos, audios o recetas en cada carpeta.</li>
+        <li><strong>Compartir con familia:</strong> En Google Drive, toca los tres puntos de <em>MI LEGADO FAMILIAR</em> → <strong>Compartir</strong> → escribe el correo de un hijo o nieto.</li>
+        <li><strong>Copia de seguridad:</strong> Puedes descargar tus carpetas en cualquier momento o usar <em>takeout.google.com</em>.</li>
+        <li><strong>Acceso directo:</strong> En Safari toca <em>Compartir</em> → <em>Agregar a inicio</em>. En Chrome toca los tres puntos → <em>Agregar a la pantalla principal</em>.</li>
+      </ol>
+    </div>
+
+    <!-- VISTA NIETO O FAMILIA -->
+    <div id="vista-familia" class="box panel">
+      <h2>Espacio para nietos y familia</h2>
+      <p>Aquí puedes abrir los recuerdos que la abuela te compartió en Google Drive.</p>
+
+      <a class="btn-link" href="https://drive.google.com/drive/shared-with-me" target="_blank" rel="noopener">
+        Ver carpetas compartidas conmigo
+      </a>
+
+      <ol>
+        <li><strong>¿No ves la carpeta todavía?</strong> Pídele a la abuela que abra su Google Drive, toque los tres puntos en <em>MI LEGADO FAMILIAR</em>, elija <strong>Compartir</strong> y agregue tu correo de Gmail.</li>
+        <li><strong>Ayudar a respaldar:</strong> Desde un computador o teléfono pueden descargar una copia completa de los recuerdos cuando quieran.</li>
+      </ol>
+    </div>
+  </div>
+
+  <script>
+    // AQUÍ PEGAREMOS TU CLIENT_ID EN EL PASO 2
+    const GOOGLE_CLIENT_ID = "PEGAR_AQUI_TU_CLIENT_ID";
+
+    const CARPETA_PRINCIPAL = "MI LEGADO FAMILIAR";
+    const SUBCARPETAS = [
+      "01 — Mis fotografías",
+      "02 — Mis videos",
+      "03 — Mi voz y mis audios",
+      "04 — Mis cartas y documentos",
+      "05 — Mis recetas familiares",
+      "06 — Otros recuerdos"
+    ];
+
+    let tokenClient = null;
+
+    function mostrarVista(rol) {
+      document.getElementById("vista-abuela").classList.toggle("active", rol === "abuela");
+      document.getElementById("vista-familia").classList.toggle("active", rol === "familia");
+    }
+
+    function mostrarMensaje(html) {
+      const box = document.getElementById("estado-legado");
+      box.innerHTML = html;
+      box.classList.add("show");
+    }
+
+    function iniciarCreacionLegado() {
+      if (GOOGLE_CLIENT_ID === "PEGAR_AQUI_TU_CLIENT_ID") {
+        mostrarMensaje("Falta conectar el permiso de Google (Paso 2). Ya casi está listo.");
+        return;
+      }
+
+      if (!window.google || !google.accounts || !google.accounts.oauth2) {
+        mostrarMensaje("Cargando conexión con Google... intenta tocar el botón de nuevo en 2 segundos.");
+        return;
+      }
+
+      tokenClient = google.accounts.oauth2.initTokenClient({
+        client_id: GOOGLE_CLIENT_ID,
+        scope: "https://www.googleapis.com/auth/drive.file",
+        callback: async (resp) => {
+          if (resp.error) {
+            mostrarMensaje("No se pudo conectar con Google. Inténtalo nuevamente.");
+            return;
+          }
+          await crearEstructuraCompleta(resp.access_token);
+        }
+      });
+
+      tokenClient.requestAccessToken({ prompt: "consent" });
+    }
+
+    async function buscarOCrearCarpeta(nombre, token, padreId = null) {
+      let q = `name = '${nombre}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`;
+      if (padreId) q += ` and '${padreId}' in parents`;
+
+      const resBuscar = await fetch(
+        `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&fields=files(id,name)`,
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+      const data = await resBuscar.json();
+
+      if (data.files && data.files.length > 0) {
+        return data.files[0].id;
+      }
+
+      const meta = {
+        name: nombre,
+        mimeType: "application/vnd.google-apps.folder"
+      };
+      if (padreId) meta.parents = [padreId];
+
+      const resCrear = await fetch("https://www.googleapis.com/drive/v3/files", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(meta)
+      });
+      const creada = await resCrear.json();
+      return creada.id;
+    }
+
+    async function crearEstructuraCompleta(token) {
+      try {
+        mostrarMensaje("Creando tus carpetas de recuerdos en Google Drive... por favor espera unos segundos.");
+        const idPrincipal = await buscarOCrearCarpeta(CARPETA_PRINCIPAL, token);
+
+        for (const sub of SUBCARPETAS) {
+          await buscarOCrearCarpeta(sub, token, idPrincipal);
+        }
+
+        const enlaceCarpeta = `https://drive.google.com/drive/folders/${idPrincipal}`;
+        const btnAbrir = document.getElementById("btn-abrir-carpeta");
+        btnAbrir.href = enlaceCarpeta;
+        btnAbrir.textContent = "Abrir mi carpeta MI LEGADO FAMILIAR";
+
+        mostrarMensaje(
+          "<strong>¡Listo! Tu legado familiar ya está creado en tu Google Drive.</strong><br><br>" +
+          "Toca el botón verde de abajo para entrar directo a tu carpeta <strong>MI LEGADO FAMILIAR</strong>."
+        );
+      } catch (e) {
+        mostrarMensaje("Ocurrió un problema al crear las carpetas. Revisa tu conexión e inténtalo de nuevo.");
+      }
+    }
+  </script>
+</body>
+</html>
